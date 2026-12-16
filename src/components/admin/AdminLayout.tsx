@@ -47,9 +47,9 @@ const AdminLayout: React.FC = () => {
     <>
       <Navigation />
       <div className="min-h-screen bg-background flex pt-[64px] md:pt-[80px]">
-        {/* Sidebar */}
-        <div className={`fixed inset-y-0 left-0 z-40 w-64 bg-card shadow-lg transform ${ isMenuOpen ? 'translate-x-0' : '-translate-x-full' } transition-transform duration-300 ease-in-out lg:translate-x-0 lg:static lg:inset-0 mt-[64px] md:mt-[80px]`}>
-        <div className="flex items-center justify-between h-16 px-6 border-b">
+        {/* Sidebar - stays pinned to the viewport on all breakpoints; only its own nav list scrolls internally if it overflows */}
+        <div className={`fixed z-40 w-64 bg-card shadow-lg flex flex-col top-[64px] md:top-[80px] bottom-0 left-0 transform ${ isMenuOpen ? 'translate-x-0' : '-translate-x-full' } transition-transform duration-300 ease-in-out lg:translate-x-0`}>
+        <div className="flex items-center justify-between h-16 px-6 border-b flex-shrink-0">
           <h1 className="text-xl font-bold text-foreground">Admin Panel</h1>
           <button
             onClick={() => setIsMenuOpen(false)}
@@ -59,7 +59,7 @@ const AdminLayout: React.FC = () => {
           </button>
         </div>
 
-        <nav className="mt-6 px-3">
+        <nav className="flex-1 overflow-y-auto mt-6 px-3">
           {menuItems.map((item) => {
             const Icon = item.icon;
             return (
@@ -82,7 +82,7 @@ const AdminLayout: React.FC = () => {
           })}
         </nav>
 
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t">
+        <div className="flex-shrink-0 p-4 border-t">
           <div className="flex items-center mb-3">
             <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-sm font-semibold">
               {user?.name?.charAt(0) || 'A'}
@@ -102,10 +102,10 @@ const AdminLayout: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Content */}
-      <div className="flex-1 lg:ml-0">
-        {/* Header */}
-        <header className="bg-card shadow-sm border-b h-16 flex items-center px-6">
+      {/* Main Content - offset by the sidebar's width on desktop, where the sidebar is permanently visible */}
+      <div className="flex-1 lg:ml-64">
+        {/* Header - pinned under the top nav so it stays visible while page content scrolls */}
+        <header className="bg-card shadow-sm border-b h-16 flex items-center px-6 sticky top-[64px] md:top-[80px] z-20">
           <button
             onClick={() => setIsMenuOpen(true)}
             className="lg:hidden p-2 rounded-md text-muted-foreground hover:text-muted-foreground mr-4"
@@ -126,7 +126,7 @@ const AdminLayout: React.FC = () => {
         {/* Overlay for mobile */}
         {isMenuOpen && (
           <div
-            className="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden mt-[64px] md:mt-[80px]"
+            className="fixed inset-0 bg-black bg-opacity-50 z-30 lg:hidden top-[64px] md:top-[80px]"
             onClick={() => setIsMenuOpen(false)}
           />
         )}
