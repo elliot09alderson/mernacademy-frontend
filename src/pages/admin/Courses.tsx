@@ -184,9 +184,9 @@ const Courses: React.FC = () => {
                       <span className="text-sm text-muted-foreground line-through">
                         Rs {course.originalPrice.toLocaleString()}
                       </span>
-                      {course.discountPercentage > 0 && (
+                      {Math.round(((course.originalPrice - course.discountedPrice) / course.originalPrice) * 100) > 0 && (
                         <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded">
-                          {course.discountPercentage}% OFF
+                          {Math.round(((course.originalPrice - course.discountedPrice) / course.originalPrice) * 100)}% OFF
                         </span>
                       )}
                     </>

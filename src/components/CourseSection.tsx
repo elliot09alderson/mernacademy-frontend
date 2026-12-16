@@ -259,6 +259,11 @@ const WhatWeTeach = () => {
 const CourseCard = ({ course, index, badgeLabel }: { course: Course; index: number; badgeLabel?: string }) => {
   const [expanded, setExpanded] = useState(false);
 
+  const discountPercentage =
+    course.originalPrice > course.discountedPrice && course.originalPrice > 0
+      ? Math.round(((course.originalPrice - course.discountedPrice) / course.originalPrice) * 100)
+      : 0;
+
   return (
   <motion.div
     initial={{ opacity: 0 }}
@@ -328,9 +333,9 @@ const CourseCard = ({ course, index, badgeLabel }: { course: Course; index: numb
                 </span>
               )}
             </div>
-            {course.discountPercentage > 0 && (
+            {discountPercentage > 0 && (
               <span className="font-mono text-[10px] text-[#C4622D] border border-[#C4622D]/30 px-2 py-1 tracking-[0.1em]">
-                −{course.discountPercentage}%
+                −{discountPercentage}%
               </span>
             )}
           </>

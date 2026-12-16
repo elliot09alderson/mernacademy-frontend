@@ -53,9 +53,15 @@ const AddCourse = () => {
     features: '',
     originalPrice: '',
     discountedPrice: '',
-    discountPercentage: '',
     isLimitedOffer: false,
   });
+
+  const computedDiscountPercentage = (() => {
+    const original = parseFloat(formData.originalPrice);
+    const discounted = parseFloat(formData.discountedPrice);
+    if (!original || !discounted || discounted >= original) return 0;
+    return Math.round(((original - discounted) / original) * 100);
+  })();
 
   const [bannerImage, setBannerImage] = useState<File | null>(null);
   const [bannerPreview, setBannerPreview] = useState<string>('');
@@ -93,14 +99,6 @@ const AddCourse = () => {
       // Parse features (comma-separated)
       const featuresArray = formData.features.split(',').map(f => f.trim()).filter(f => f);
 
-      // Calculate discount percentage if not provided
-      let discountPercentage = parseFloat(formData.discountPercentage) || 0;
-      if (!discountPercentage && formData.originalPrice && formData.discountedPrice) {
-        const original = parseFloat(formData.originalPrice);
-        const discounted = parseFloat(formData.discountedPrice);
-        discountPercentage = Math.round(((original - discounted) / original) * 100);
-      }
-
       // Create FormData for file upload
       const submitFormData = new FormData();
       submitFormData.append('courseName', formData.courseName);
@@ -113,7 +111,7 @@ const AddCourse = () => {
       submitFormData.append('features', JSON.stringify(featuresArray));
       submitFormData.append('originalPrice', formData.originalPrice);
       submitFormData.append('discountedPrice', formData.discountedPrice);
-      submitFormData.append('discountPercentage', discountPercentage.toString());
+      submitFormData.append('discountPercentage', computedDiscountPercentage.toString());
       submitFormData.append('isLimitedOffer', formData.isLimitedOffer.toString());
 
       // Add banner image if uploaded
@@ -414,18 +412,18 @@ const AddCourse = () => {
                   </div>
 
                   <div>
-                    <Label htmlFor="discountPercentage">Discount % (Optional)</Label>
+                    <Label htmlFor="discountPercentage">Discount %</Label>
                     <Input
                       id="discountPercentage"
                       name="discountPercentage"
-                      type="number"
-                      value={formData.discountPercentage}
-                      onChange={handleInputChange}
-                      placeholder="10"
+                      type="text"
+                      value={`${computedDiscountPercentage}%`}
+                      readOnly
+                      disabled
                       className="glass-card border-primary"
                     />
                     <p className="text-xs text-muted-foreground mt-1">
-                      Auto-calculated if left empty
+                      Calculated automatically from the prices above
                     </p>
                   </div>
                 </div>
