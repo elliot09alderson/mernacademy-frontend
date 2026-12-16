@@ -3,7 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HelmetProvider } from "react-helmet-async";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { Provider } from "react-redux";
 import { PersistGate } from "redux-persist/integration/react";
@@ -21,7 +21,6 @@ import Students from "./pages/Students";
 import Branches from "./pages/Branches";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import Admin from "./pages/Admin";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Refund from "./pages/Refund";
@@ -112,38 +111,36 @@ const AppContent = () => {
           {/* Admin Login - Public */}
           <Route path="/admin/login" element={<AdminLogin />} />
 
-          {/* Admin Protected Routes */}
+          {/* Admin Protected Routes - single admin panel UI, always with sidebar */}
           <Route element={<PrivateRoute allowedRoles={["admin"]} />}>
-            {/* Admin routes without sidebar */}
-            <Route path="/admin" element={<Admin />} />
-            <Route path="/admin/branches/add" element={<AddBranch />} />
-            <Route
-              path="/admin/outstanding-students/add"
-              element={<AddOutstandingStudent />}
-            />
-            <Route path="/admin/courses/add" element={<AddCourse />} />
-            <Route path="/admin/courses/edit/:id" element={<EditCourse />} />
-            <Route path="/admin/events/add" element={<AddEvent />} />
-            <Route path="/admin/faculty/add" element={<AddFaculty />} />
-            <Route path="/admin/faculty/edit/:id" element={<EditFaculty />} />
-            <Route path="/admin/branches/edit/:id" element={<EditBranch />} />
-            <Route path="/admin/testimonials" element={<Testimonials />} />
-            <Route path="/admin/add-testimonial" element={<AddTestimonial />} />
-            <Route path="/admin/edit-testimonial/:id" element={<EditTestimonial />} />
+            <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
 
-            {/* Admin routes with sidebar layout */}
             <Route element={<AdminLayout />}>
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
               <Route path="/admin/students" element={<AdminStudents />} />
               <Route path="/admin/courses" element={<AdminCourses />} />
+              <Route path="/admin/courses/add" element={<AddCourse />} />
+              <Route path="/admin/courses/edit/:id" element={<EditCourse />} />
               <Route path="/admin/events" element={<AdminEvents />} />
+              <Route path="/admin/events/add" element={<AddEvent />} />
               <Route path="/admin/faculty" element={<AdminFaculty />} />
+              <Route path="/admin/faculty/add" element={<AddFaculty />} />
+              <Route path="/admin/faculty/edit/:id" element={<EditFaculty />} />
               <Route path="/admin/branches" element={<AdminBranches />} />
+              <Route path="/admin/branches/add" element={<AddBranch />} />
+              <Route path="/admin/branches/edit/:id" element={<EditBranch />} />
               <Route
                 path="/admin/outstanding-students"
                 element={<OutstandingStudents />}
               />
+              <Route
+                path="/admin/outstanding-students/add"
+                element={<AddOutstandingStudent />}
+              />
               <Route path="/admin/offers" element={<Offers />} />
+              <Route path="/admin/testimonials" element={<Testimonials />} />
+              <Route path="/admin/add-testimonial" element={<AddTestimonial />} />
+              <Route path="/admin/edit-testimonial/:id" element={<EditTestimonial />} />
             </Route>
           </Route>
 
