@@ -13,7 +13,7 @@ const Dashboard: React.FC = () => {
 
   const stats = [
     {
-      title: 'Total Students',
+      title: 'Total Enquiries',
       value: studentsData?.pagination?.total || 0,
       icon: Users,
       color: 'bg-primary',

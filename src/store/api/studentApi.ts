@@ -8,6 +8,8 @@ export interface Achievement {
   category: 'academic' | 'sports' | 'cultural' | 'technical' | 'other';
 }
 
+export type EnquiryStatus = 'pending' | 'contacted' | 'not-interested';
+
 export interface Student {
   _id: string;
   userId: string | any;
@@ -21,6 +23,8 @@ export interface Student {
   guardianContact: string;
   bloodGroup?: string;
   isOutstanding: boolean;
+  hereaboutus?: string;
+  status?: EnquiryStatus;
   achievements: Achievement[];
   createdAt: string;
   updatedAt: string;
@@ -45,6 +49,7 @@ export interface UpdateStudentRequest {
   guardianContact?: string;
   bloodGroup?: string;
   isOutstanding?: boolean;
+  status?: EnquiryStatus;
 }
 
 export interface AddAchievementRequest {

@@ -34,7 +34,7 @@ const AdminLayout: React.FC = () => {
 
   const menuItems = [
     { path: '/admin/dashboard', label: 'Dashboard', icon: BarChart3 },
-    { path: '/admin/students', label: 'Students', icon: Users },
+    { path: '/admin/enquiries', label: 'Enquiries', icon: Users },
     { path: '/admin/faculty', label: 'Faculty', icon: Users },
     { path: '/admin/courses', label: 'Courses', icon: BookOpen },
     { path: '/admin/branches', label: 'Branches', icon: Building },

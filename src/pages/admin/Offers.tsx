@@ -76,7 +76,7 @@ const Offers = () => {
             onChange={(e) => setNewText(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleCreate()}
             placeholder="e.g. Diwali Special — 10% Off + Free Placement Support"
-            className="flex-1 border border-border rounded px-4 py-2.5 text-sm focus:outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-400"
+            className="flex-1 bg-background text-foreground border border-border rounded px-4 py-2.5 text-sm focus:outline-none focus:border-orange-400 focus:ring-1 focus:ring-orange-400"
           />
           <button
             onClick={handleCreate}
@@ -118,7 +118,7 @@ const Offers = () => {
                         if (e.key === 'Enter') handleUpdate(offer._id);
                         if (e.key === 'Escape') setEditingId(null);
                       }}
-                      className="w-full border border-orange-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-orange-400"
+                      className="w-full bg-background text-foreground border border-orange-300 rounded px-3 py-1.5 text-sm focus:outline-none focus:ring-1 focus:ring-orange-400"
                     />
                   ) : (
                     <p className={`text-sm truncate ${offer.isActive ? 'text-foreground' : 'text-muted-foreground line-through'}`}>
